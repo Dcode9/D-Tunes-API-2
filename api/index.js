@@ -1,12 +1,6 @@
-import { handle } from 'hono/vercel'
+import { getRequestListener } from '@hono/node-server'
 import app from '../dist/index.js'
 
-const handler = handle(app)
+const handler = getRequestListener(app.fetch)
 
 export default handler
-export const GET = handler
-export const POST = handler
-export const PUT = handler
-export const PATCH = handler
-export const DELETE = handler
-export const OPTIONS = handler
